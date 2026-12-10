@@ -1,0 +1,6 @@
+# build output
+/mod2mp3
+*.o
+
+# generated audio
+*.mp3
