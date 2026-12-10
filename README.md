@@ -85,9 +85,3 @@ mod2mp3 -q -o - song.xm | mpv -
 
 When writing to stdout, the program can't fill in the MP3's VBR header
 afterwards, so some players may show the wrong duration.
-
-## License
-
-The mod2mp3 source has no license: grab the code and run.
-BASS is a separate product with its own license terms (free for
-non-commercial use). See [un4seen.com](https://www.un4seen.com/).
