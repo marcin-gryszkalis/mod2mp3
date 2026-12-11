@@ -319,6 +319,16 @@ int main(int argc, char **argv)
     if (!quiet)
         fprintf(stderr, "decoding \"%s\" [%d order(s)]\n\n", BASS_ChannelGetTags(hmusic, BASS_TAG_MUSIC_NAME), (int)BASS_ChannelGetLength(hmusic, BASS_POS_MUSIC_ORDER));
 
+    // total time shown in progress: -t limit if given, otherwise the
+    // module length (single pass, known thanks to BASS_MUSIC_CALCLEN)
+    int totaltime = timelen;
+    if (totaltime == 0 && loopcnt == 0)
+    {
+        QWORD len = BASS_ChannelGetLength(hmusic, BASS_POS_BYTE);
+        if (len != (QWORD)-1)
+            totaltime = (int)(BASS_ChannelBytes2Seconds(hmusic, len) + 0.5);
+    }
+
     while (1)
     {
         bufcnt++;
@@ -353,10 +363,20 @@ int main(int argc, char **argv)
         else
         {
             if (!quiet && bufcnt%50 == 0)
-                fprintf(stderr, "loop(%d of %d), time (%d of %d), pos: %03d.%03d                                         \r",
-                    loops, loopcnt,
-                    bufcnt/100, timelen,
+            {
+                if (loopcnt > 0)
+                    fprintf(stderr, "loop (%d of %d), ", loops, loopcnt);
+                else if (loopcnt == -1)
+                    fprintf(stderr, "loop (%d), ", loops);
+
+                if (totaltime > 0)
+                    fprintf(stderr, "time (%d of %d)", bufcnt/100, totaltime);
+                else
+                    fprintf(stderr, "time (%d)", bufcnt/100);
+
+                fprintf(stderr, ", pos: %03d.%03d                                         \r",
                     LOWORD(pos),HIWORD(pos));
+            }
         }
 
         int n = lame_encode_buffer_interleaved(gfp, (short int *)buf, r/4, dbuf, MP3BUF_SIZE);
