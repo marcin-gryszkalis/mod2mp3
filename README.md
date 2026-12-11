@@ -11,6 +11,35 @@ audio library, and the MP3 encoding is done by [LAME](https://lame.sourceforge.i
 - LAME (`libmp3lame`) with development headers
 - a C compiler, `make`, and `pkg-config` (optional)
 
+### Installing BASS
+
+BASS is proprietary (free for non-commercial use), so most distributions
+don't ship it in their official repositories.
+
+- **Arch Linux**: available in the AUR as
+  [`libbass`](https://aur.archlinux.org/packages/libbass), e.g.
+  `yay -S libbass`
+- **NixOS / Nix**: nixpkgs has a `libbass` package (it is unfree, so you
+  need to set `allowUnfree`)
+- **Other distributions** (Debian, Ubuntu, Fedora, ...): download the Linux
+  version from [un4seen.com](https://www.un4seen.com/) and install it
+  manually, for example on x86_64:
+
+  ```sh
+  unzip bass24-linux.zip -d bass
+  sudo cp bass/bass.h /usr/local/include/
+  sudo cp bass/libs/x86_64/libbass.so /usr/local/lib/
+  sudo ldconfig
+  ```
+
+### Installing LAME
+
+LAME is in the official repositories of all major distributions:
+
+- Arch Linux: `pacman -S lame`
+- Debian / Ubuntu: `apt install libmp3lame-dev`
+- Fedora: `dnf install lame-devel`
+
 ## Building
 
 ```sh
